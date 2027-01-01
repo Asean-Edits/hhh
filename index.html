@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nivedita — A Tribute to a Truly Great Classmate</title>
+
+    <!-- Google Fonts: Playfair Display & Inter with system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           THEME TOKENS — WARM MODE (DEFAULT) & DARK MODE
+           Optimized for smooth 60fps on Dell Vostro 3420 (16GB RAM)
+           ========================================================= */
+        :root {
+            --bg-page: #FFF8F2;
+            --bg-card: rgba(255, 255, 255, 0.88);
+            --bg-card-solid: #FFFFFF;
+            --bg-soft: #F6E6D9;
+            --bg-tint: rgba(251, 241, 232, 0.9);
+            --nav-bg: rgba(255, 248, 242, 0.78);
+            --border-color: rgba(214, 188, 168, 0.65);
+            --text-main: #2A2320;
+            --text-muted: #695C54;
+            --accent: #C85A32;
+            --accent-2: #D97752;
+            --accent-rose: #B8525E;
+            --accent-hover: #A64623;
+            --accent-text: #FFFFFF;
+            --badge-bg: #F6E4D6;
+            --badge-text: #7A341A;
+            --shadow-sm: 0 4px 14px rgba(102, 65, 42, 0.06);
+            --shadow-md: 0 12px 32px rgba(102, 65, 42, 0.09);
+            --shadow-hover: 0 16px 36px rgba(102, 65, 42, 0.13);
+            --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body.dark-mode {
+            --bg-page: #13151B;
+            --bg-card: rgba(27, 30, 39, 0.84);
+            --bg-card-solid: #1B1E27;
+            --bg-soft: #262A36;
+            --bg-tint: rgba(32, 36, 47, 0.88);
+            --nav-bg: rgba(19, 21, 27, 0.78);
+            --border-color: rgba(232, 180, 148, 0.18);
+            --text-main: #F1ECE8;
+            --text-muted: #A9A6B0;
+            --accent: #E8A87C;
+            --accent-2: #F0C49A;
+            --accent-rose: #E28F9C;
+            --accent-hover: #D89467;
+            --accent-text: #13151B;
+            --badge-bg: rgba(232, 168, 124, 0.14);
+            --badge-text: #F5C7A5;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.44);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.78;
+            font-size: 16px;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* =========================================================
+           AMBIENT HTML5 CANVAS BACKGROUND
+           ========================================================= */
+        #ambientCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           TOP READING PROGRESS BAR (transform: scaleX)
+           ========================================================= */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3.5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-rose), var(--accent-2));
+            transform-origin: left center;
+            transform: scaleX(0);
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           GLASSMORPHISM STICKY TOP NAVIGATION BAR
+           ========================================================= */
+        .top-nav-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 16px 0 16px;
+        }
+
+        .top-bar {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 18px;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .site-brand {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .site-brand span {
+            color: var(--accent);
+        }
+
+        .quick-links {
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (min-width: 780px) {
+            .quick-links {
+                display: inline-flex;
+            }
+        }
+
+        .quick-links a {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .quick-links a:hover {
+            color: var(--accent);
+            background-color: var(--bg-soft);
+            transform: translateY(-2px);
+        }
+
+        .quick-links a.active-link {
+            color: var(--accent-text);
+            background-color: var(--accent);
+        }
+
+        .top-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-soft);
+            color: var(--badge-text);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            padding: 6px 12px;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+        }
+
+        .control-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .control-btn.active {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+        }
+
+        .volume-wrap {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background-color: var(--bg-card-solid);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+        }
+
+        .volume-wrap.visible {
+            display: inline-flex;
+        }
+
+        .volume-slider {
+            width: 72px;
+            height: 4px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           MAIN PAGE LAYOUT
+           ========================================================= */
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 26px 16px 64px 16px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px 22px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease;
+        }
+
+        @media (min-width: 640px) {
+            .card {
+                padding: 38px 42px;
+            }
+        }
+
+        /* =========================================================
+           HERO SECTION WITH FADE-IN & UNDERLINE SWEEP
+           ========================================================= */
+        .hero {
+            text-align: center;
+            padding: 46px 24px;
+            background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-tint) 100%);
+        }
+
+        @media (min-width: 640px) {
+            .hero {
+                padding: 58px 44px;
+            }
+        }
+
+        .eyebrow {
+            position: relative;
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding-bottom: 7px;
+            margin-bottom: 16px;
+            animation: heroFadeUp 0.55s ease-out both;
+        }
+
+        .eyebrow::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-rose));
+            transform-origin: left center;
+            transform: scaleX(0);
+            animation: sweepUnderline 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-display);
+            color: var(--text-main);
+            margin-top: 0;
+            line-height: 1.25;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            animation: heroFadeUp 0.6s ease-out 0.12s both;
+        }
+
+        @media (min-width: 640px) {
+            .hero h1 {
+                font-size: 3.1rem;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.06rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 24px auto;
+            animation: heroFadeUp 0.6s ease-out 0.22s both;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            animation: heroFadeUp 0.6s ease-out 0.32s both;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .read-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            animation: heroFadeUp 0.6s ease-out 0.4s both;
+        }
+
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes sweepUnderline {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* =========================================================
+           TABLE OF CONTENTS
+           ========================================================= */
+        .toc-card {
+            background-color: var(--bg-tint);
+            padding: 24px 26px;
+        }
+
+        .toc-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .toc-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        @media (min-width: 640px) {
+            .toc-list {
+                grid-template-columns: 1fr 1fr;
+                column-gap: 20px;
+            }
+        }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .toc-list a:hover {
+            color: var(--accent);
+            background-color: var(--bg-soft);
+            transform: translateY(-2px);
+        }
+
+        .toc-list a.active-link {
+            color: var(--accent);
+            font-weight: 700;
+            border-left-color: var(--accent);
+            background-color: var(--bg-soft);
+        }
+
+        .toc-num {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 22px;
+        }
+
+        /* =========================================================
+           EDITORIAL PROSE & SCROLL REVEAL
+           ========================================================= */
+        .section-num {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        article h2,
+        section.interactive-card h2 {
+            font-size: 1.55rem;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        @media (min-width: 640px) {
+
+            article h2,
+            section.interactive-card h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .pull-quote {
+            margin: 22px 0;
+            padding: 16px 20px;
+            background-color: var(--bg-tint);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--text-main);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           INTERACTIVE APPRECIATION CORNER
+           ========================================================= */
+        .interactive-block {
+            padding: 20px;
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .interactive-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .interactive-block h3 {
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 11px 22px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-primary:active,
+        .btn-bounce {
+            transform: scale(0.94) !important;
+        }
+
+        .high-five-status {
+            margin-top: 12px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .pill-btn {
+            background-color: var(--bg-card-solid);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 7px 15px;
+            font-family: var(--font-body);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .pill-btn.active {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+        }
+
+        .note-output {
+            padding: 14px 16px;
+            background-color: var(--bg-card-solid);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.96rem;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .note-output.pulse {
+            border-color: var(--accent);
+            background-color: var(--bg-soft);
+            transform: scale(1.01);
+        }
+
+        .form-row {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .text-input,
+        .text-area {
+            width: 100%;
+            padding: 10px 13px;
+            background-color: var(--bg-card-solid);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color 0.18s ease;
+        }
+
+        .text-input:focus,
+        .text-area:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .text-area {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .notes-wall {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .posted-note {
+            padding: 14px 16px;
+            background-color: var(--bg-card-solid);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            animation: heroFadeUp 0.35s ease-out both;
+        }
+
+        .posted-note-author {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .posted-note-body {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* =========================================================
+           CONFETTI, TOAST & FLOATING SCROLL-TO-TOP
+           ========================================================= */
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 300;
+            opacity: 1;
+            transform: translate(0, 0) rotate(0deg);
+            transition: transform 0.78s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.78s ease-out;
+        }
+
+        .toast-notice {
+            position: fixed;
+            right: 20px;
+            bottom: 78px;
+            max-width: 290px;
+            padding: 11px 16px;
+            background-color: var(--text-main);
+            color: var(--bg-card-solid);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            z-index: 250;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast-notice.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top-fab {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: scale(0.84);
+            pointer-events: none;
+            z-index: 220;
+            transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.18s ease;
+        }
+
+        .scroll-top-fab.visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .scroll-top-fab:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.08);
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 20px 16px 8px 16px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           ACCESSIBILITY: REDUCED MOTION
+           ========================================================= */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .hero .eyebrow,
+            .hero .eyebrow::after,
+            .hero h1,
+            .hero .hero-subtitle,
+            .hero .badge-row,
+            .read-meta {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            #ambientCanvas {
+                display: none;
+            }
+
+            .btn-primary,
+            .pill-btn,
+            .badge,
+            .control-btn,
+            .toc-list a,
+            .toast-notice,
+            .scroll-top-fab,
+            .confetti-piece {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- Ambient HTML5 Canvas Particle Background -->
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <!-- Reading Progress Bar -->
+    <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+    <!-- Glassmorphism Sticky Navigation Bar -->
+    <div class="top-nav-wrap">
+        <header class="top-bar">
+            <div class="brand-group">
+                <a href="#top" class="site-brand">For <span>Nivedita</span></a>
+                <nav class="quick-links" aria-label="Quick navigation">
+                    <a href="#energy">Energy</a>
+                    <a href="#teamwork">Teamwork</a>
+                    <a href="#kindness">Kindness</a>
+                    <a href="#exams">Exams</a>
+                    <a href="#wishes">Wishes</a>
+                    <a href="#interactive">Notes</a>
+                </nav>
+            </div>
+            <div class="top-controls">
+                <button id="soundToggle" type="button" class="control-btn" aria-pressed="false"
+                    aria-label="Toggle ambient background sound">
+                    <span id="soundIcon" aria-hidden="true">&#128263;</span>
+                    <span id="soundLabel">Sound Off</span>
+                </button>
+                <div id="volumeWrap" class="volume-wrap" aria-label="Ambient volume">
+                    <input id="volumeSlider" type="range" class="volume-slider" min="0" max="100" value="35"
+                        aria-label="Ambient sound volume">
+                </div>
+                <button id="themeToggle" type="button" class="control-btn" aria-label="Toggle dark mode">
+                    <span id="themeIcon" aria-hidden="true">&#127769;</span>
+                    <span id="themeLabel">Dark Mode</span>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <div class="page-wrap">
+        <main>
+
+            <!-- Hero Section -->
+            <section class="card hero">
+                <span class="eyebrow">A Classroom Appreciation &middot; Written for You</span>
+                <h1>For Nivedita</h1>
+                <p class="hero-subtitle">
+                    A warm, honest collection of thoughts about friendship, shared notes, surviving chaotic exam weeks,
+                    and why having the right classmate beside you makes every school day brighter.
+                </p>
+                <div class="badge-row">
+                    <span class="badge">&#10024; Kind</span>
+                    <span class="badge">&#128218; Helpful</span>
+                    <span class="badge">&#9728;&#65039; Positive Energy</span>
+                    <span class="badge">&#129309; Great Friend</span>
+                </div>
+                <div class="read-meta">~10 min read &middot; ~2,000 words &middot; Built with gratitude</div>
+            </section>
+
+            <!-- Inline Table of Contents -->
+            <section class="card toc-card" aria-label="Table of Contents">
+                <h3>In This Tribute</h3>
+                <ol class="toc-list">
+                    <li><a href="#energy"><span class="toc-num">01</span> The Energy She Brings to the Classroom</a>
+                    </li>
+                    <li><a href="#teamwork"><span class="toc-num">02</span> Notes, Teamwork, and Quiet Reliability</a>
+                    </li>
+                    <li><a href="#kindness"><span class="toc-num">03</span> Everyday Kindness That Never Asks for
+                            Credit</a></li>
+                    <li><a href="#exams"><span class="toc-num">04</span> Surviving Exams, Deadlines, and Long School
+                            Days</a></li>
+                    <li><a href="#rare"><span class="toc-num">05</span> Why Classmates Like Her Are Rare</a></li>
+                    <li><a href="#moments"><span class="toc-num">06</span> The Little Moments We'll Actually
+                            Remember</a></li>
+                    <li><a href="#lessons"><span class="toc-num">07</span> Lessons Worth Carrying Forward</a></li>
+                    <li><a href="#wishes"><span class="toc-num">08</span> Wishes for the Road Ahead</a></li>
+                </ol>
+            </section>
+
+            <!-- Section 1 -->
+            <article id="energy" class="card reveal">
+                <span class="section-num">Section 01</span>
+                <h2>The Energy She Brings to the Classroom</h2>
+                <p>
+                    Early morning school bells rarely feel forgiving. Half the classroom walks in blinking away sleep,
+                    desks scrape against the floor, and everyone quietly mentally negotiates how many hours remain until
+                    the lunch break. Yet every so often, you meet someone who steps through the doorway and effortlessly
+                    resets the temperature of the entire room. For our class, Nivedita has always been one of those
+                    people.
+                </p>
+                <p>
+                    What makes her energy so memorable is that it never feels loud, rehearsed, or forced. She does not
+                    walk in trying to dominate conversations or demand attention. Instead, her positivity shows up in
+                    subtle, steady ways: a warm hello when you are still waking up, a quick smile across the rows during
+                    a painfully slow lecture, or an easy laugh that instantly breaks the awkward silence of a Monday
+                    morning.
+                </p>
+                <blockquote class="pull-quote">
+                    &ldquo;Some people brighten a room by making noise; others brighten it simply by being warm, steady,
+                    and genuinely glad to be there.&rdquo;
+                </blockquote>
+                <p>
+                    When the syllabus piles up and the mood in the classroom starts leaning toward exhaustion, having
+                    someone like Nivedita around shifts everything. She reminds everyone—without ever making a speech
+                    about it—that school is not just a checklist of chapters and tests. It is also a place to share a
+                    joke between bells, stay curious, and enjoy the company of people growing up alongside you.
+                </p>
+            </article>
+
+            <!-- Section 2 -->
+            <article id="teamwork" class="card reveal">
+                <span class="section-num">Section 02</span>
+                <h2>Notes, Teamwork, and Quiet Reliability</h2>
+                <p>
+                    If there is one universal truth about school life, it is the frantic evening message asking:
+                    &ldquo;Hey, did you get the notes from today?&rdquo; Missing a single class or zoning out during a
+                    fast explanation can make you feel miles behind—unless you have a classmate like Nivedita who shares
+                    her notes willingly, clearly, and without ever making you feel awkward for asking.
+                </p>
+                <p>
+                    What sets her apart is the patience behind her help. There is a big difference between tossing
+                    someone a notebook and actually taking two minutes to walk through the confusing step before a test.
+                    Whether it is reminding the group about a submission date, double-checking a formula, or offering to
+                    help someone catch up, she approaches schoolwork with a spirit of teamwork rather than quiet
+                    rivalry.
+                </p>
+                <p>
+                    Group projects are the ultimate test of a classmate's character, and that is where her quiet
+                    reliability truly shines. Everyone knows how chaotic group assignments can become—lost slides,
+                    last-minute edits, and uneven effort. Working alongside Nivedita feels completely different. She
+                    listens to every idea, follows through on what she promises, keeps the group calm and organized, and
+                    turns stressful teamwork into something genuinely cooperative.
+                </p>
+                <p>
+                    Choosing to be helpful in a competitive environment is not an accident; it is a reflection of real
+                    character. It says she wants to do well herself, yes—but she is equally happy when the people
+                    sitting beside her succeed too.
+                </p>
+            </article>
+
+            <!-- Section 3 -->
+            <article id="kindness" class="card reveal">
+                <span class="section-num">Section 03</span>
+                <h2>Everyday Kindness That Never Asks for Credit</h2>
+                <p>
+                    Big, dramatic gestures are easy to notice, and they usually get all the applause. Yet the kind of
+                    warmth people actually remember years later is built out of tiny, everyday kindnesses that barely
+                    take five seconds: lending a spare pen before an exam, saving a seat, passing along an announcement
+                    someone missed, or asking a simple, honest &ldquo;Are you okay today?&rdquo; when a friend looks
+                    tired.
+                </p>
+                <p>
+                    Nivedita has a quiet gift for those small moments. She never treats kindness like a performance or
+                    something to keep score on. She just naturally notices when someone feels left out of a
+                    conversation, when a classmate is silently stressing over a bad grade, or when a friend needs
+                    someone to listen without jumping straight into unsolicited advice.
+                </p>
+                <blockquote class="pull-quote">
+                    &ldquo;In the end, kindness is rarely one grand moment. It is a hundred small, thoughtful habits
+                    repeated week after week.&rdquo;
+                </blockquote>
+                <p>
+                    There is also something deeply reassuring about how approachable she is. Nobody hesitates to walk up
+                    to her with a question, a silly story from the weekend, or a quick vent about a rough day. She
+                    treats people with consistent decency—not just when it is convenient, and not just when everyone is
+                    watching, but in the ordinary in-between moments that reveal who a person truly is.
+                </p>
+            </article>
+
+            <!-- Section 4 -->
+            <article id="exams" class="card reveal">
+                <span class="section-num">Section 04</span>
+                <h2>Surviving Exams, Deadlines, and Long School Days</h2>
+                <p>
+                    Every school year brings those unforgettable stretches where everything collides at once: three
+                    dense chapters left to revise, practical files due the very same week, surprise quizzes out of
+                    nowhere, and the collective panic of an entire class realizing the date sheet is much closer than
+                    expected. Those weeks test everyone's sleep, patience, and nerves.
+                </p>
+                <p>
+                    Looking back, those chaotic stretches are also when having a great classmate matters most. Revising
+                    together, trading quick memory tricks, quizzing each other right before walking into the exam hall,
+                    and comparing answers the second the final bell rings—it turns a stressful ordeal into a shared
+                    story. Even when someone misread a question or dramatically overthought an easy mark, the tension
+                    faded faster because we were laughing through it together.
+                </p>
+                <p>
+                    Nivedita brings a steadiness to high-pressure days that helps everyone around her breathe a little
+                    easier. Instead of amplifying panic, she keeps perspective. A tough mock test is just practice, not
+                    the end of the world. A long deadline list is something to tackle one item at a time. That calm
+                    resilience makes her not only a great student, but an incredible person to have in your corner when
+                    things get overwhelming.
+                </p>
+            </article>
+
+            <!-- Section 5 -->
+            <article id="rare" class="card reveal">
+                <span class="section-num">Section 05</span>
+                <h2>Why Classmates Like Her Are Rare</h2>
+                <p>
+                    Across years of sitting in different classrooms, you meet all kinds of people—some loud, some quiet,
+                    some fiercely competitive, some effortlessly funny. Still, finding someone who balances
+                    authenticity, kindness, respect, and dependability in equal measure is surprisingly rare. It is easy
+                    to be polite on the first day of term; it is much harder to remain consistently thoughtful through
+                    months of early mornings, tiring lectures, and busy schedules.
+                </p>
+                <p>
+                    What makes Nivedita stand out is that she is genuinely herself. She does not wear a different
+                    personality depending on who is standing nearby, and she never tries to lift herself up by putting
+                    someone else down. There is a grounded confidence in how she carries herself—warm enough to put
+                    anyone at ease, and strong enough to stand by her values.
+                </p>
+                <p>
+                    Good classrooms are shaped by people like her: people who make space for others, offer help without
+                    keeping score, and leave every conversation feeling a little lighter than it started. That is not
+                    just a wonderful quality to have as a classmate; it is a rare quality to have as a human being.
+                </p>
+            </article>
+
+            <!-- Section 6 -->
+            <article id="moments" class="card reveal">
+                <span class="section-num">Section 06</span>
+                <h2>The Little Moments We'll Actually Remember</h2>
+                <p>
+                    When people look back on school years down the line, they almost never start by reciting formulas,
+                    historical dates, or textbook definitions. They remember the atmosphere. They remember the quiet
+                    jokes during double periods when the clock seemed frozen. They remember the walk down the corridor
+                    after a tough paper, the shared sigh of relief when a teacher postponed a test, and the laughter
+                    over things that probably were not even that funny—except they were hilarious in the moment.
+                </p>
+                <p>
+                    Those are the stitched-together fragments that turn a calendar year into a real memory. And so many
+                    of those moments are better simply because Nivedita was part of them. Whether it was a quick
+                    five-minute catch-up during break, sharing a reassuring grin before a presentation, or simply
+                    knowing a friendly face was sitting a few desks away, her presence made ordinary school days feel
+                    genuinely worth remembering.
+                </p>
+                <p>
+                    One day, the bell will ring on our final school afternoon, and the classrooms will eventually fill
+                    with a new batch of students. The notebooks will be packed away, and the timetables will fade. What
+                    will stay is the feeling of having spent those years alongside truly good people—and Nivedita will
+                    always be near the very top of that list.
+                </p>
+            </article>
+
+            <!-- Section 7 -->
+            <article id="lessons" class="card reveal">
+                <span class="section-num">Section 07</span>
+                <h2>Lessons Worth Carrying Forward</h2>
+                <p>
+                    We learn a lot from teachers and textbooks, of course, but we also learn quietly from the classmates
+                    we respect. Watching how Nivedita handles everyday school life leaves behind a few simple, lasting
+                    lessons worth carrying well beyond graduation.
+                </p>
+                <p>
+                    First: kindness never weakens you. Being patient, polite, and generous with your time does not mean
+                    falling behind—in fact, it builds the kind of trust and goodwill that lasts far longer than any
+                    single test score. Second: showing up consistently matters more than grand promises. Being the
+                    person who follows through on small things earns real respect. And third: keeping your humor alive
+                    makes even the hardest days manageable.
+                </p>
+                <p>
+                    If more people approached friendships, teamwork, and everyday challenges with the same steadiness
+                    and warmth that Nivedita brings to our classroom, every room we walk into later in life would be a
+                    much better place.
+                </p>
+            </article>
+
+            <!-- Section 8 -->
+            <article id="wishes" class="card reveal">
+                <span class="section-num">Section 08</span>
+                <h2>Wishes for the Road Ahead</h2>
+                <p>
+                    As more school milestones roll in—upcoming exams, new chapters, bigger dreams, and eventually the
+                    moment we all step into new colleges, cities, and futures—I genuinely hope the road ahead treats you
+                    with the same kindness you have shown everyone around you. You deserve every success that comes from
+                    your effort, patience, and good heart.
+                </p>
+                <p>
+                    I hope you chase your goals with confidence, surround yourself with people who appreciate your
+                    loyalty and warmth, and never lose that bright, grounded spark that makes you so easy to be around.
+                    On the days when life feels hectic or uncertain, remember how capable, thoughtful, and resilient you
+                    already are.
+                </p>
+                <p>
+                    Wherever the next few years lead, keep being the same kind, helpful, and genuine Nivedita. Any
+                    future classroom, team, or workplace will be lucky to have you. Until then, here is to more shared
+                    laughs, good notes, and unforgettable school memories.
+                </p>
+            </article>
+
+            <!-- Interactive Appreciation Corner -->
+            <section id="interactive" class="card interactive-card reveal">
+                <span class="section-num">Interactive Corner</span>
+                <h2>Send a Little Appreciation</h2>
+                <p>
+                    Tap a button, pick a quick note, or leave a short message on the classroom wall below.
+                </p>
+
+                <!-- High Five Counter + Confetti -->
+                <div class="interactive-block">
+                    <h3>Send a High Five</h3>
+                    <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px;">
+                        Click below to send a virtual high five with a tiny confetti burst.
+                    </p>
+                    <button id="highFiveBtn" type="button" class="btn-primary">
+                        &#128588; Send a High Five
+                    </button>
+                    <p id="highFiveStatus" class="high-five-status" aria-live="polite">
+                        Total high fives sent: 0
+                    </p>
+                </div>
+
+                <!-- Quick Appreciation Note Pill Selector -->
+                <div class="interactive-block">
+                    <h3>Quick Appreciation Note</h3>
+                    <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 10px;">
+                        Choose a topic to reveal a short note for Nivedita:
+                    </p>
+                    <div class="pill-group" role="group" aria-label="Appreciation topics">
+                        <button type="button" class="pill-btn active" data-note="notes">Notes &amp; Help</button>
+                        <button type="button" class="pill-btn" data-note="vibes">Classroom Vibes</button>
+                        <button type="button" class="pill-btn" data-note="exams">Exam Weeks</button>
+                        <button type="button" class="pill-btn" data-note="kindness">Kindness</button>
+                        <button type="button" class="pill-btn" data-note="future">Future Wishes</button>
+                    </div>
+                    <div id="quickNoteOutput" class="note-output" aria-live="polite">
+                        Thank you for always sharing class notes and explaining tough topics without ever making anyone
+                        feel behind.
+                    </div>
+                </div>
+
+                <!-- Client-Side Leave a Note Wall -->
+                <div class="interactive-block">
+                    <h3>Leave a Note</h3>
+                    <form id="noteForm">
+                        <div class="form-row">
+                            <label for="noteAuthor" class="form-label">Your Name (optional)</label>
+                            <input id="noteAuthor" type="text" class="text-input" placeholder="e.g., A Classmate"
+                                maxlength="40">
+                        </div>
+                        <div class="form-row">
+                            <label for="noteMessage" class="form-label">Your Message for Nivedita</label>
+                            <textarea id="noteMessage" class="text-area"
+                                placeholder="Write a short thank-you or favorite school memory..."
+                                maxlength="300"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Post Note</button>
+                        <span id="formFeedback" style="margin-left: 10px; font-size: 0.86rem; color: var(--text-muted);"
+                            aria-live="polite"></span>
+                    </form>
+
+                    <div id="notesWall" class="notes-wall" aria-live="polite">
+                        <div class="posted-note">
+                            <div class="posted-note-author">From the Classroom</div>
+                            <p class="posted-note-body">Thanks for making every ordinary school day a little brighter,
+                                Nivedita!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <p style="margin: 0;">Crafted with genuine appreciation for Nivedita &middot; Running smooth at 60fps</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification & Floating Scroll-to-Top Button -->
+    <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
+    <button id="scrollTopFab" type="button" class="scroll-top-fab" aria-label="Scroll back to top"
+        title="Back to top">&uarr;</button>
+
+    <script>
+        (function () {
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // =========================================================
+            // TOAST NOTIFICATION HELPER
+            // =========================================================
+            const toastNotice = document.getElementById('toastNotice');
+            let toastTimer = null;
+            function showToast(message) {
+                toastNotice.textContent = message;
+                toastNotice.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastNotice.classList.remove('show');
+                }, 2600);
+            }
+
+            // =========================================================
+            // DARK MODE / WARM MODE TOGGLE
+            // =========================================================
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeLabel = document.getElementById('themeLabel');
+
+            themeToggle.addEventListener('click', function () {
+                const isDark = document.body.classList.toggle('dark-mode');
+                themeIcon.innerHTML = isDark ? '&#9728;&#65039;' : '&#127769;';
+                themeLabel.textContent = isDark ? 'Warm Mode' : 'Dark Mode';
+                themeToggle.setAttribute('aria-label', isDark ? 'Switch to warm mode' : 'Switch to dark mode');
+            });
+
+            // =========================================================
+            // AMBIENT HTML5 CANVAS PARTICLES (60fps, Adaptive Palette)
+            // =========================================================
+            const canvas = document.getElementById('ambientCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            let particles = [];
+            let rafId = null;
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                if (ctx) {
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                const count = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 26000), 48);
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        vx: (Math.random() - 0.5) * 0.36,
+                        vy: (Math.random() - 0.5) * 0.36,
+                        r: 1.5 + Math.random() * 2.2
+                    });
+                }
+            }
+
+            function drawParticles() {
+                if (!ctx || prefersReducedMotion) return;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                ctx.clearRect(0, 0, w, h);
+
+                const isDark = document.body.classList.contains('dark-mode');
+                const dotColor = isDark ? 'rgba(232, 168, 124, 0.42)' : 'rgba(200, 90, 50, 0.28)';
+                const lineColorBase = isDark ? '240, 196, 154' : '184, 82, 94';
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < -10) p.x = w + 10;
+                    if (p.x > w + 10) p.x = -10;
+                    if (p.y < -10) p.y = h + 10;
+                    if (p.y > h + 10) p.y = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = dotColor;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dx = p.x - q.x;
+                        const dy = p.y - q.y;
+                        const distSq = dx * dx + dy * dy;
+                        if (distSq < 15000) {
+                            const alpha = (1 - distSq / 15000) * (isDark ? 0.14 : 0.11);
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = 'rgba(' + lineColorBase + ',' + alpha.toFixed(3) + ')';
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                rafId = requestAnimationFrame(drawParticles);
+            }
+
+            if (canvas && ctx && !prefersReducedMotion) {
+                resizeCanvas();
+                initParticles();
+                drawParticles();
+                window.addEventListener('resize', function () {
+                    resizeCanvas();
+                    initParticles();
+                });
+            }
+
+            // =========================================================
+            // WEB AUDIO API AMBIENT SOUNDSCAPE (Zero External MP3s)
+            // =========================================================
+            const soundToggle = document.getElementById('soundToggle');
+            const soundIcon = document.getElementById('soundIcon');
+            const soundLabel = document.getElementById('soundLabel');
+            const volumeWrap = document.getElementById('volumeWrap');
+            const volumeSlider = document.getElementById('volumeSlider');
+
+            let audioCtx = null;
+            let masterGain = null;
+            let padFilter = null;
+            let soundEnabled = false;
+            let chordTimer = null;
+            let chordIndex = 0;
+
+            const chordProgression = [
+                [130.81, 196.00, 246.94, 293.66, 329.63], // Cmaj9
+                [110.00, 164.81, 196.00, 246.94, 261.63], // Am9
+                [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+                [196.00, 246.94, 293.66, 329.63, 392.00]  // G6
+            ];
+
+            function getTargetVolume() {
+                return (parseFloat(volumeSlider.value) / 100) * 0.18;
+            }
+
+            function initAudioEngine() {
+                if (audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) {
+                    showToast('Web Audio is not supported in this browser.');
+                    return;
+                }
+                audioCtx = new AudioContextClass();
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+
+                padFilter = audioCtx.createBiquadFilter();
+                padFilter.type = 'lowpass';
+                padFilter.frequency.setValueAtTime(680, audioCtx.currentTime);
+                padFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+
+                padFilter.connect(masterGain);
+                masterGain.connect(audioCtx.destination);
+            }
+
+            function playChord() {
+                if (!audioCtx || !soundEnabled || audioCtx.state !== 'running') return;
+                const notes = chordProgression[chordIndex % chordProgression.length];
+                chordIndex += 1;
+
+                const now = audioCtx.currentTime;
+                const duration = 6.5;
+
+                notes.forEach(function (freq, idx) {
+                    const osc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+
+                    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    const peak = idx === 0 ? 0.22 : 0.09;
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.linearRampToValueAtTime(peak, now + 1.8);
+                    noteGain.gain.linearRampToValueAtTime(peak * 0.7, now + 4.2);
+                    noteGain.gain.linearRampToValueAtTime(0.0001, now + duration);
+
+                    osc.connect(noteGain);
+                    noteGain.connect(padFilter);
+
+                    osc.start(now);
+                    osc.stop(now + duration + 0.1);
+                });
+            }
+
+            function playChime(baseFreq) {
+                if (!audioCtx || !soundEnabled || audioCtx.state !== 'running') return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(baseFreq || 587.33, now);
+                osc.frequency.exponentialRampToValueAtTime((baseFreq || 587.33) * 1.25, now + 0.12);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+
+                osc.start(now);
+                osc.stop(now + 0.9);
+            }
+
+            function startAmbient() {
+                initAudioEngine();
+                if (!audioCtx) return;
+
+                soundEnabled = true;
+                soundToggle.classList.add('active');
+                soundToggle.setAttribute('aria-pressed', 'true');
+                soundIcon.innerHTML = '&#127925;';
+                soundLabel.textContent = 'Ambient On';
+                volumeWrap.classList.add('visible');
+
+                const resumePromise = audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
+                resumePromise.then(function () {
+                    const now = audioCtx.currentTime;
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(masterGain.gain.value || 0.0001, now);
+                    masterGain.gain.linearRampToValueAtTime(getTargetVolume(), now + 1.1);
+
+                    playChord();
+                    clearInterval(chordTimer);
+                    chordTimer = setInterval(playChord, 5200);
+                });
+                showToast('Ambient soundscape enabled');
+            }
+
+            function stopAmbient() {
+                soundEnabled = false;
+                soundToggle.classList.remove('active');
+                soundToggle.setAttribute('aria-pressed', 'false');
+                soundIcon.innerHTML = '&#128263;';
+                soundLabel.textContent = 'Sound Off';
+                volumeWrap.classList.remove('visible');
+
+                clearInterval(chordTimer);
+                chordTimer = null;
+
+                if (audioCtx && masterGain) {
+                    const now = audioCtx.currentTime;
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+                    masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+
+                    setTimeout(function () {
+                        if (!soundEnabled && audioCtx && audioCtx.state === 'running') {
+                            audioCtx.suspend();
+                        }
+                    }, 400);
+                }
+            }
+
+            soundToggle.addEventListener('click', function () {
+                if (soundEnabled) {
+                    stopAmbient();
+                } else {
+                    startAmbient();
+                }
+            });
+
+            volumeSlider.addEventListener('input', function () {
+                if (audioCtx && masterGain && soundEnabled) {
+                    const now = audioCtx.currentTime;
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.linearRampToValueAtTime(getTargetVolume(), now + 0.08);
+                }
+            });
+
+            // =========================================================
+            // SEND A HIGH FIVE + CONFETTI BURST
+            // =========================================================
+            const highFiveBtn = document.getElementById('highFiveBtn');
+            const highFiveStatus = document.getElementById('highFiveStatus');
+            let highFiveCount = 0;
+            const cheerLines = [
+                'High five delivered!',
+                'Good vibes sent!',
+                'Best classmate energy!',
+                'Another smile for the room!'
+            ];
+            const confettiColors = ['#C85A32', '#E8A87C', '#B8525E', '#D9B44A', '#6B8E6E'];
+
+            function triggerConfettiBurst(buttonEl) {
+                if (prefersReducedMotion) return;
+                const rect = buttonEl.getBoundingClientRect();
+                const originX = rect.left + rect.width / 2;
+                const originY = rect.top + rect.height / 2;
+                const count = 18;
+
+                for (let i = 0; i < count; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'confetti-piece';
+                    dot.style.left = originX + 'px';
+                    dot.style.top = originY + 'px';
+                    dot.style.backgroundColor = confettiColors[i % confettiColors.length];
+                    document.body.appendChild(dot);
+
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+                    const distance = 46 + Math.random() * 58;
+                    const dx = Math.round(Math.cos(angle) * distance);
+                    const dy = Math.round(Math.sin(angle) * distance - 16);
+                    const rot = Math.round(Math.random() * 280 - 140);
+
+                    requestAnimationFrame(function () {
+                        dot.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) rotate(' + rot + 'deg)';
+                        dot.style.opacity = '0';
+                    });
+
+                    setTimeout(function () {
+                        if (dot.parentNode) {
+                            dot.parentNode.removeChild(dot);
+                        }
+                    }, 820);
+                }
+            }
+
+            highFiveBtn.addEventListener('click', function () {
+                highFiveCount += 1;
+                const line = cheerLines[(highFiveCount - 1) % cheerLines.length];
+                highFiveStatus.textContent = line + ' Total high fives sent: ' + highFiveCount;
+
+                highFiveBtn.classList.add('btn-bounce');
+                setTimeout(function () {
+                    highFiveBtn.classList.remove('btn-bounce');
+                }, 140);
+
+                triggerConfettiBurst(highFiveBtn);
+                playChime(523.25);
+            });
+
+            // =========================================================
+            // QUICK APPRECIATION NOTE PILL SELECTOR
+            // =========================================================
+            const pillButtons = document.querySelectorAll('.pill-btn');
+            const quickNoteOutput = document.getElementById('quickNoteOutput');
+            const notesMap = {
+                notes: 'Thank you for always sharing class notes and explaining tough topics without ever making anyone feel behind.',
+                vibes: 'Even early morning classes feel ten times lighter when you are bringing your calm, positive energy to the room.',
+                exams: 'Surviving stressful exam weeks and chaotic deadlines is so much easier with a steady teammate like you.',
+                kindness: 'The small everyday kindnesses—checking in, lending a pen, actually listening—are what people remember most.',
+                future: 'Wishing you huge success in every exam, milestone, and adventure waiting for you ahead. Keep shining!'
+            };
+
+            pillButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    pillButtons.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    const key = btn.getAttribute('data-note');
+                    if (notesMap[key]) {
+                        quickNoteOutput.textContent = notesMap[key];
+                        quickNoteOutput.classList.add('pulse');
+                        setTimeout(function () {
+                            quickNoteOutput.classList.remove('pulse');
+                        }, 260);
+                        showToast('Showing note: ' + btn.textContent.trim());
+                    }
+                });
+            });
+
+            // =========================================================
+            // CLIENT-SIDE "LEAVE A NOTE" WALL
+            // =========================================================
+            const noteForm = document.getElementById('noteForm');
+            const noteAuthor = document.getElementById('noteAuthor');
+            const noteMessage = document.getElementById('noteMessage');
+            const notesWall = document.getElementById('notesWall');
+            const formFeedback = document.getElementById('formFeedback');
+
+            noteForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const messageText = noteMessage.value.trim();
+                const authorText = noteAuthor.value.trim() || 'A Classmate';
+
+                if (!messageText) {
+                    formFeedback.textContent = 'Please write a short message first.';
+                    return;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'posted-note';
+
+                const authorEl = document.createElement('div');
+                authorEl.className = 'posted-note-author';
+                authorEl.textContent = authorText;
+
+                const bodyEl = document.createElement('p');
+                bodyEl.className = 'posted-note-body';
+                bodyEl.textContent = messageText;
+
+                card.appendChild(authorEl);
+                card.appendChild(bodyEl);
+                notesWall.insertBefore(card, notesWall.firstChild);
+
+                noteMessage.value = '';
+                noteAuthor.value = '';
+                formFeedback.textContent = 'Note added below!';
+                showToast('Note posted to the wall!');
+                playChime(659.25);
+            });
+
+            // =========================================================
+            // READING PROGRESS BAR & SCROLL-TO-TOP FAB
+            // =========================================================
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollTopFab = document.getElementById('scrollTopFab');
+            let scrollTicking = false;
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+                readingProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+
+                if (scrollTop > 400) {
+                    scrollTopFab.classList.add('visible');
+                } else {
+                    scrollTopFab.classList.remove('visible');
+                }
+                scrollTicking = false;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!scrollTicking) {
+                    scrollTicking = true;
+                    requestAnimationFrame(updateScrollUI);
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            scrollTopFab.addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+            });
+
+            // =========================================================
+            // SCROLL REVEAL & ACTIVE TOC HIGHLIGHTING (IntersectionObserver)
+            // =========================================================
+            const revealTargets = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window && !prefersReducedMotion) {
+                const revealObserver = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                revealTargets.forEach(function (el) {
+                    revealObserver.observe(el);
+                });
+            } else {
+                revealTargets.forEach(function (el) {
+                    el.classList.add('is-visible');
+                });
+            }
+
+            const trackedSections = document.querySelectorAll('article[id], section[id]');
+            const navLinks = document.querySelectorAll('.toc-list a, .quick-links a');
+
+            if ('IntersectionObserver' in window) {
+                const tocObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            navLinks.forEach(function (link) {
+                                link.classList.toggle('active-link', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+
+                trackedSections.forEach(function (sec) {
+                    tocObserver.observe(sec);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
